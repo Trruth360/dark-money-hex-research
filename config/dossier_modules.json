@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "transmission_enabled": false,
+  "modules": {
+    "grand_jury_referral": {
+      "label": "Grand jury referral / records-review preparation",
+      "purpose": "Organize source-linked material and a narrowly stated request for independent review of public administration within the receiving grand jury's jurisdiction.",
+      "not_a_subpoena": true,
+      "does_not_issue_or_authorize_compulsory_process": true,
+      "include_only_after_review": ["jurisdiction", "public-administration issue", "source-backed timeline", "attributed observations", "limitations", "privacy and privilege review"],
+      "required_gates": ["verify receiving county and term", "confirm intake rules and jurisdiction", "human legal review", "privacy/redaction review", "source-to-claim traceability"],
+      "demographic_analysis": "Conditional and hypothesis-labeled; include only if supported, relevant, appropriately sourced, and reviewed. Do not infer individual identity from names or present association as intent or causation.",
+      "transmission_enabled": false
+    },
+    "irs_review": {
+      "label": "IRS tax / nonprofit / financial-record review",
+      "purpose": "Organize traceable records for a specifically identified tax, nonprofit, or financial-reporting question; do not imply that a contribution pattern alone establishes a tax violation.",
+      "include_only_after_review": ["specific IRS function or intake route", "tax or nonprofit relevance", "source-backed financial records", "reproducible calculations", "known limitations", "privacy and privilege review"],
+      "required_gates": ["identify IRS function and current intake requirements", "verify source-to-claim traceability", "review calculations and identity resolution", "human legal review", "privacy/redaction review"],
+      "demographic_analysis": "Excluded unless a documented, legally reviewed relevance basis is established for the identified IRS issue.",
+      "transmission_enabled": false
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "transmission_enabled": false,
+  "recipients": {
+    "fppc": {
+      "label": "California Fair Political Practices Commission (FPPC)",
+      "scope": "Focused document-based review of potentially applicable Levine Act and Political Reform Act requirements. Include only relevant contributions, covered proceedings, participation, dates, and traceable supporting records. This package is not a legal conclusion.",
+      "demographic_lens": false,
+      "required_sections": ["scope", "narrative", "evidence", "datasets", "verification", "unresolved_items", "legal_review"],
+      "allowed_evidence_topics": ["contribution", "covered_proceeding", "participation", "relevant_date", "disclosure", "filing"],
+      "excluded_topics": ["demographic_analysis", "unverified_complaint_volume", "generalized_transparency_score"],
+      "directory_tree": ["01_scope", "02_narrative", "03_evidence", "04_datasets", "05_json_exports", "06_verification", "07_legal_review"]
+    },
+    "irs": {
+      "label": "Internal Revenue Service (IRS)",
+      "scope": "Tax, nonprofit, financial-reporting, and compliance issues supported by traceable financial records; tailor further to the relevant IRS function and submission requirements.",
+      "demographic_lens": false,
+      "required_sections": ["scope", "narrative", "evidence", "datasets", "verification", "unresolved_items", "legal_review"],
+      "allowed_evidence_topics": ["tax", "nonprofit", "financial_reporting", "financial_record", "compliance"],
+      "excluded_topics": ["demographic_analysis"],
+      "directory_tree": ["01_scope", "02_narrative", "03_evidence", "04_datasets", "05_json_exports", "06_verification", "07_legal_review"]
+    },
+    "treasury": {
+      "label": "U.S. Department of the Treasury (specific office/program to be identified)",
+      "scope": "Include material only after the receiving Treasury office or program and its jurisdiction, evidentiary requirements, and submission guidance are identified.",
+      "demographic_lens": false,
+      "required_sections": ["scope", "narrative", "evidence", "datasets", "verification", "unresolved_items", "legal_review"],
+      "allowed_evidence_topics": ["treasury_program_specific"],
+      "excluded_topics": ["demographic_analysis"],
+      "directory_tree": ["01_scope", "02_narrative", "03_evidence", "04_datasets", "05_json_exports", "06_verification", "07_legal_review"],
+      "blocking_questions": ["Identify the specific Treasury office/program and verify its current intake guidance before selecting evidence."]
+    },
+    "san_diego_da": {
+      "label": "San Diego County District Attorney",
+      "scope": "Potential criminal or other matters within the office's jurisdiction. Include demographic context only where source-supported, materially relevant to the specific allegations, and legally appropriate.",
+      "demographic_lens": "conditional_on_documented_relevance",
+      "required_sections": ["scope", "narrative", "evidence", "datasets", "verification", "unresolved_items", "legal_review", "demographic_relevance_review"],
+      "allowed_evidence_topics": ["jurisdiction", "conduct", "financial_record", "public_administration", "demographic_context_if_relevant"],
+      "excluded_topics": ["unsupported_inference", "unverified_demographic_claim"],
+      "directory_tree": ["01_scope", "02_narrative", "03_evidence", "04_datasets", "05_json_exports", "06_verification", "07_legal_review", "08_demographic_context_if_applicable"]
+    },
+    "grand_jury": {
+      "label": "Receiving grand jury (county and term to be identified)",
+      "scope": "Governmental operations, public administration, or other matters within the receiving grand jury's defined scope. Include demographic context only where it supports examination of a matter within that scope and is supported by evidence.",
+      "demographic_lens": "conditional_on_documented_relevance",
+      "required_sections": ["scope", "narrative", "evidence", "datasets", "verification", "unresolved_items", "legal_review", "demographic_relevance_review"],
+      "allowed_evidence_topics": ["government_operations", "public_administration", "jurisdiction", "demographic_context_if_relevant"],
+      "excluded_topics": ["unsupported_inference", "unverified_demographic_claim"],
+      "directory_tree": ["01_scope", "02_narrative", "03_evidence", "04_datasets", "05_json_exports", "06_verification", "07_legal_review", "08_demographic_context_if_applicable"]
+    }
+  }
+}

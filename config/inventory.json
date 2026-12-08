@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "inventory_status": "starter_inventory_not_fully_verified",
+  "baseline": {
+    "id": "Baseline 92054",
+    "status": "missing_from_accessible_repository",
+    "path": null,
+    "notes": "Do not reconstruct, replace, or infer the contents of this baseline. Preserve its recorded exclusions when the authoritative file is supplied and verified."
+  },
+  "items": [
+    {
+      "evidence_id": "SRC-README-001",
+      "path": "README.md",
+      "description": "Project overview and stated workflow; not primary evidence for any allegation.",
+      "source_type": "project_documentation",
+      "provenance": "Repository file; available at inventory time.",
+      "verification_status": "repository_presence_confirmed_content_not_legal_reviewed",
+      "evidentiary_status": "context_only",
+      "permitted_uses": ["workflow_context"],
+      "recipient_scopes": [],
+      "include_by_default": false,
+      "expected_git_blob_sha": "e7f7993bf8cac813d5ad8a0d0e4522c5dfddb73d"
+    },
+    {
+      "evidence_id": "SRC-SAMPLE-TRANSACTIONS-001",
+      "path": "data/sample_dark_money_transactions.csv",
+      "description": "Explicitly labeled sample data; must not be presented as real-world evidence or used to support factual allegations.",
+      "source_type": "mock_dataset",
+      "provenance": "Repository sample file.",
+      "verification_status": "mock_data_not_evidence",
+      "evidentiary_status": "excluded_mock_data",
+      "permitted_uses": ["software_testing_only"],
+      "recipient_scopes": [],
+      "include_by_default": false,
+      "expected_git_blob_sha": "7e375c75d2efe63d1e469ed5c93748ec848f58a4"
+    },
+    {
+      "evidence_id": "SRC-COUNTY-CROSSWALK-001",
+      "path": "data/ca_county_regions.csv",
+      "description": "County-to-region reference crosswalk. Analytic reference only; not evidence of conduct or demographic characteristics.",
+      "source_type": "reference_dataset",
+      "provenance": "Repository data file; underlying source/citation requires confirmation before external use.",
+      "verification_status": "repository_presence_confirmed_underlying_provenance_unverified",
+      "evidentiary_status": "candidate_reference",
+      "permitted_uses": ["internal_geographic_reference_after_source_verification"],
+      "recipient_scopes": ["san_diego_da", "grand_jury"],
+      "include_by_default": false,
+      "expected_git_blob_sha": "8029032826ee9f701a2628d5b0a0ac0e8c975c50"
+    },
+    {
+      "evidence_id": "SRC-PIPELINE-001",
+      "path": "src/dark_money_tradecraft_pipeline.py",
+      "description": "Existing analysis pipeline code. Contains demographic/geographic rollup and scoring logic; code output is not independently verified evidence.",
+      "source_type": "analysis_code",
+      "provenance": "Repository source file.",
+      "verification_status": "repository_presence_confirmed_methodology_and_outputs_unverified",
+      "evidentiary_status": "methodology_context_only",
+      "permitted_uses": ["internal_method_review"],
+      "recipient_scopes": [],
+      "include_by_default": false,
+      "expected_git_blob_sha": "23982292860a5dc0bbba0f074b546f7e233b771b"
+    },
+    {
+      "evidence_id": "SRC-HEX-ENTRY-001",
+      "path": "src/dark_money_hex.py",
+      "description": "Existing Hex entry point delegating to the tradecraft analyzer.",
+      "source_type": "application_code",
+      "provenance": "Repository source file.",
+      "verification_status": "repository_presence_confirmed",
+      "evidentiary_status": "workflow_context_only",
+      "permitted_uses": ["software_workflow_context"],
+      "recipient_scopes": [],
+      "include_by_default": false,
+      "expected_git_blob_sha": "ba2772f25a42b5f47ba641fbbe489dbf55fa8f9f"
+    },
+    {
+      "evidence_id": "SRC-TREMIX-NAVIGATOR-001",
+      "path": null,
+      "description": "User-referenced Tremix/Tremux Command Navigator or Command Payload; exact name and implementation are not present in the accessible repository listing.",
+      "source_type": "external_tool_unavailable",
+      "provenance": "Reported by user; not inspected.",
+      "verification_status": "missing_not_accessible",
+      "evidentiary_status": "not_applicable",
+      "permitted_uses": [],
+      "recipient_scopes": [],
+      "include_by_default": false,
+      "expected_git_blob_sha": null
+    },
+    {
+      "evidence_id": "SRC-BASELINE-92054-001",
+      "path": null,
+      "description": "Authoritative Baseline 92054 and recorded exclusions.",
+      "source_type": "baseline_unavailable",
+      "provenance": "Referenced by user; no corresponding file was found in the accessible repository root/data/output listings.",
+      "verification_status": "missing_not_accessible",
+      "evidentiary_status": "not_applicable",
+      "permitted_uses": [],
+      "recipient_scopes": [],
+      "include_by_default": false,
+      "expected_git_blob_sha": null
+    }
+  ]
+}

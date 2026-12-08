@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "inventory_path": "config/inventory.json",
+  "inventory_sha256": "PENDING_SHA256_PIN",
+  "baseline_id": "Baseline 92054",
+  "baseline_path": null,
+  "baseline_sha256": null,
+  "navigator_required_path": "data/team3_database_pull.json",
+  "baseline_sources_manifest_path": "config/baseline_linked_sources.json",
+  "transmission_enabled": false,
+  "build_requires_zero_holds": true,
+  "notes": [
+    "Replace pending values only after obtaining and independently verifying the authoritative files; never infer or synthesize them.",
+    "The baseline-linked source manifest must list exact native paths, SHA-256 values, source references, and baseline linkage for each required source.",
+    "A dry-run preview reports holds and never writes an agency submission."
+  ]
+}

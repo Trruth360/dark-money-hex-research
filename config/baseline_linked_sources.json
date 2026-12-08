@@ -1,0 +1,6 @@
+{
+  "status": "missing_not_accessible",
+  "baseline_id": "Baseline 92054",
+  "sources": [],
+  "instructions": "Populate only from the authoritative baseline and verified native documents. Each source must have evidence_id, exact path, sha256, source_reference, verification_status=verified, and baseline_link. Do not invent replacements."
+}

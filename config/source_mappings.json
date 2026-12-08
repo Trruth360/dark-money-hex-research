@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "mappings": [],
+  "instructions": "Map evidence_id to exact native_source_path, source_reference, modules, stakeholders, and recipient_scopes. Keep candidate/unverified sources out of recipient packages. Preserve originals."
+}

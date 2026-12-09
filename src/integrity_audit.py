@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Read-only source-tree integrity pilot.
+"""Read-only source-tree integrity pilot with conservative review states.
 
 This tool inventories and hashes files under an explicitly supplied directory.
 It does not modify, copy, upload, classify as authentic, or package source files.
-Without an independently obtained expected manifest, computed hashes are only a
-snapshot and do not establish provenance or authenticity.
+A matching hash is a byte comparison to a supplied manifest—not certification
+of source origin, factual accuracy, admissibility, privilege, or legal status.
 """
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def audit_tree(root: Path, expected_manifest: Path | None = None) -> dict[str, A
     expected: dict[str, str] | None = None
 
     if expected_manifest is None:
-        holds.append({"code": "no_authoritative_manifest", "detail": "Hashes are a new snapshot only; no source-integrity comparison or authenticity claim is possible."})
+        holds.append({"code": "no_authoritative_manifest", "detail": "Hashes are a new snapshot only; no source-integrity comparison is possible."})
     else:
         expected, error = _load_expected(expected_manifest)
         if error:
@@ -79,7 +79,7 @@ def audit_tree(root: Path, expected_manifest: Path | None = None) -> dict[str, A
             path = current_path / name
             rel = path.relative_to(root).as_posix()
             if path.is_symlink():
-                findings.append({"path": rel, "status": "symlink_not_followed"})
+                findings.append({"path": rel, "status": "quarantined_symlink_not_followed"})
                 holds.append({"code": "symlink_encountered", "detail": rel})
             else:
                 kept_dirs.append(name)
@@ -88,34 +88,49 @@ def audit_tree(root: Path, expected_manifest: Path | None = None) -> dict[str, A
             path = current_path / name
             rel = path.relative_to(root).as_posix()
             if path.is_symlink():
-                findings.append({"path": rel, "status": "symlink_not_read"})
+                findings.append({"path": rel, "status": "quarantined_symlink_not_read"})
                 holds.append({"code": "symlink_encountered", "detail": rel})
                 continue
             try:
                 before = path.stat(follow_symlinks=False)
                 if not stat.S_ISREG(before.st_mode):
-                    findings.append({"path": rel, "status": "not_regular_file"})
+                    findings.append({"path": rel, "status": "quarantined_not_regular_file"})
                     holds.append({"code": "non_regular_file", "detail": rel})
                     continue
                 digest = sha256_file(path)
                 after = path.stat(follow_symlinks=False)
             except OSError as exc:
-                findings.append({"path": rel, "status": "read_error"})
+                findings.append({"path": rel, "status": "quarantined_read_error"})
                 holds.append({"code": "file_read_error", "detail": f"{rel}:{type(exc).__name__}"})
                 continue
+
             stable = (before.st_size, before.st_mtime_ns, before.st_ino) == (after.st_size, after.st_mtime_ns, after.st_ino)
-            entry = {"path": rel, "size_bytes": after.st_size, "sha256": digest,
-                     "status": "hashed_snapshot_unverified" if stable else "changed_during_read"}
-            files.append(entry)
-            hashes.setdefault(digest, []).append(rel)
+            pinned = expected.get(rel) if expected is not None else None
             if not stable:
+                integrity_status = "quarantined_changed_during_read"
                 holds.append({"code": "file_changed_during_read", "detail": rel})
-            if expected is not None:
-                pinned = expected.get(rel)
-                if pinned is None:
-                    holds.append({"code": "unlisted_source", "detail": rel})
-                elif pinned != digest:
-                    holds.append({"code": "sha256_mismatch", "detail": rel})
+            elif expected is None:
+                integrity_status = "snapshot_hash_only_manifest_not_compared"
+            elif pinned is None:
+                integrity_status = "quarantined_unlisted_source"
+                holds.append({"code": "unlisted_source", "detail": rel})
+            elif pinned != digest:
+                integrity_status = "quarantined_hash_mismatch"
+                holds.append({"code": "sha256_mismatch", "detail": rel})
+            else:
+                integrity_status = "hash_matches_supplied_manifest_review_still_required"
+
+            files.append({
+                "path": rel,
+                "size_bytes": after.st_size,
+                "sha256": digest,
+                "integrity_status": integrity_status,
+                "source_origin_status": "not_assessed_by_tool",
+                "human_vetting_status": "pending_governance_review",
+                "third_party_review_status": "pending_if_required_by_governance",
+                "legal_and_privilege_status": "not_assessed_by_tool",
+            })
+            hashes.setdefault(digest, []).append(rel)
 
     if not files:
         holds.append({"code": "empty_input", "detail": "No regular source files were found."})
@@ -124,7 +139,11 @@ def audit_tree(root: Path, expected_manifest: Path | None = None) -> dict[str, A
             holds.append({"code": "expected_source_missing", "detail": rel})
     for digest, paths in sorted(hashes.items()):
         if len(paths) > 1:
-            holds.append({"code": "duplicate_content_hash", "detail": ",".join(sorted(paths))})
+            duplicate_paths = sorted(paths)
+            holds.append({"code": "duplicate_content_hash", "detail": ",".join(duplicate_paths)})
+            for entry in files:
+                if entry["path"] in duplicate_paths:
+                    entry["integrity_status"] = "duplicate_hash_requires_review"
 
     return {
         "schema_version": 1,
@@ -138,7 +157,6 @@ def audit_tree(root: Path, expected_manifest: Path | None = None) -> dict[str, A
         "expected_manifest_supplied": expected_manifest is not None,
         "status": "blocked_by_holds" if holds else "snapshot_checks_passed",
         "release_authorized": False,
-        "file_count": len(files),
         "files": sorted(files, key=lambda row: row["path"]),
         "findings": sorted(findings, key=lambda row: row["path"]),
         "holds": holds,
